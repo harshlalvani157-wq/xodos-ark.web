@@ -1,1 +1,147 @@
-<H1>Comming soon </H1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+<meta name="theme-color" content="#080512">
+<meta name="description" content="A very simple guide to Linux, Linux distributions, and desktop environments for beginners.">
+<title>Learn Linux — XoDos-Ark</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.learn-hero { padding: clamp(2.6rem, 9vw, 5rem) 0 1.4rem; text-align: center; }
+.learn-hero h1 { max-width: 50rem; margin: .8rem auto 1rem; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+.learn-hero p { max-width: 42rem; margin: 0 auto; color: var(--ink-dim); font-size: 1rem; }
+.learn-hero .ark { background: linear-gradient(90deg, #c4b5fd, #8b5cf6 58%, #6d28d9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topic-nav { position: sticky; top: 5rem; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1.4rem auto 2.4rem; padding: .7rem; transform: translateY(0) scale(1); opacity: 1; filter: blur(0); will-change: transform, opacity, filter, padding, max-width, border-radius, box-shadow; transition: transform .42s cubic-bezier(.22,1,.36,1), opacity .28s ease, filter .42s ease, padding .42s cubic-bezier(.22,1,.36,1), max-width .42s cubic-bezier(.22,1,.36,1), border-radius .42s ease, box-shadow .42s ease, background .42s ease; }
+.topic-nav.is-floating { top: 6.35rem; width: fit-content; max-width: calc(100% - 1rem); margin: 1.05rem auto 2.4rem; padding: .42rem .5rem; border-radius: 999px; background: linear-gradient(135deg, rgba(31,20,57,.86), rgba(12,8,27,.9)); box-shadow: 0 12px 30px rgba(2,1,8,.42), inset 0 1px 1px rgba(255,255,255,.22), 0 0 20px rgba(139,92,246,.11); }
+.topic-nav.is-floating a { padding: .43rem .66rem; font-size: .72rem; border-color: rgba(196,181,253,.16); background: rgba(255,255,255,.035); }
+.topic-nav.is-hidden { transform: translateY(-135%) scale(.97); opacity: 0; filter: blur(6px); pointer-events: none; }
+.topic-nav a { padding: .52rem .8rem; border: 1px solid rgba(196,181,253,.2); border-radius: 999px; color: var(--ink-dim); background: rgba(8,5,18,.6); font-size: .78rem; text-decoration: none; transition: .2s ease; }
+.topic-nav a:hover, .topic-nav a:focus-visible { color: #fff; border-color: rgba(196,181,253,.65); background: rgba(139,92,246,.2); outline: none; }
+.topic { padding-bottom: 2.4rem; scroll-margin-top: 7rem; }
+.topic-head { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .8rem; }
+.topic-number { color: var(--violet-soft); font: .72rem var(--mono); letter-spacing: .12em; }
+.topic h2 { font-size: clamp(1.6rem, 5vw, 2.35rem); line-height: 1.15; }
+.topic-intro { max-width: 42rem; margin-bottom: 1rem; color: var(--ink-dim); font-size: .96rem; }
+.topic-panel { padding: clamp(1.25rem, 3vw, 1.9rem); }
+.topic-panel p { max-width: 58rem; color: var(--ink-dim); font-size: .94rem; line-height: 1.7; }
+.topic-panel p + p { margin-top: .7rem; }
+.easy-definition { margin-bottom: 1.1rem; padding: 1rem 1.05rem; border-left: 3px solid #a78bfa; border-radius: 0 .75rem .75rem 0; background: rgba(139,92,246,.1); color: #f2edff; font-size: 1rem; line-height: 1.55; }
+.easy-definition strong { color: #fff; }
+.topic-panel h3 { margin: 1.35rem 0 .5rem; font-size: 1.06rem; }
+.topic-panel h3:first-child { margin-top: 0; }
+.simple-points { display: grid; gap: .65rem; margin-top: .85rem; }
+.simple-point { padding: .75rem .85rem; border: 1px solid rgba(255,255,255,.09); border-radius: .7rem; background: rgba(5,3,13,.36); color: var(--ink-dim); font-size: .87rem; line-height: 1.55; }
+.simple-point b { color: #f5efff; }
+.compare { display: grid; grid-template-columns: 1fr; gap: .65rem; margin-top: 1rem; }
+.compare-row { padding: .8rem; border-bottom: 1px solid rgba(255,255,255,.09); }
+.compare-row strong { display: block; margin-bottom: .25rem; color: #f2ecff; font-size: .9rem; }.compare-row span { color: var(--ink-dim); font-size: .86rem; line-height: 1.55; }
+.remember { margin-top: 1rem; padding: .8rem .9rem; border: 1px solid rgba(52,211,153,.22); border-radius: .7rem; background: rgba(16,185,129,.07); color: #c9f9e8; font-size: .86rem; line-height: 1.55; }
+.remember strong { color: #6ee7b7; }
+@media (min-width: 48rem) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; } }
+@media (max-width: 40rem) { .topic-nav { top: 4.5rem; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }.topic-nav::-webkit-scrollbar { display: none; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid"></div></div>
+<nav aria-label="Primary navigation">
+  <div class="nav-inner glass">
+    <a class="brand" href="index.html" aria-label="XoDos-Ark home"><img class="brand-logo" src="assets/logo.png" alt="" width="52" height="52" decoding="async"><span>XoDos-Ark</span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navMenu"><a href="index.html">Home</a><a href="#linux">Linux</a><a href="#distro">Distro</a><a href="#desktop">Desktop environments</a><a class="btn btn-primary" href="#linux">Start here</a></div>
+  </div>
+</nav>
+<main id="top">
+  <header class="learn-hero wrap">
+    <span class="badge glass"><span class="dot"></span> LINUX FOR BEGINNERS</span>
+    <h1>Linux made <span class="ark">very simple.</span></h1>
+    <p>Learn three important things: what Linux is, what a distro is, and what desktop environments do.</p>
+  </header>
+
+  <div class="topic-nav glass wrap" aria-label="Learn Linux topics">
+    <a href="#linux">01 · Linux</a><a href="#distro">02 · Distro</a><a href="#desktop">03 · Desktop environments</a>
+  </div>
+
+  <section id="linux" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">01</span><h2>What is Linux?</h2></div>
+    <p class="topic-intro">Linux is an operating system, like Windows or macOS.</p>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong>Definition:</strong> Linux is an operating system, just like Windows and macOS.</div>
+      <p>An operating system is the main software on a computer or device. It helps you use files, run apps, connect to the internet, and use the device's hardware.</p>
+      <p>Linux is open source, so people can study it, improve it, and share it. It is used on computers, servers, phones, TVs, and many other devices.</p>
+      <h3>Simple example</h3>
+      <div class="simple-points"><div class="simple-point"><b>Hardware</b> means the physical parts, like the phone or computer.</div><div class="simple-point"><b>Linux</b> helps control those parts.</div><div class="simple-point"><b>Apps</b> use Linux to do their work.</div></div>
+      <div class="remember"><strong>Remember:</strong> Linux is an operating system, like Windows or macOS.</div>
+    </article>
+  </section>
+
+  <section id="distro" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">02</span><h2>What is a Linux distro?</h2></div>
+    <p class="topic-intro">Distro is a short word for distribution.</p>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong>Definition:</strong> A distro is a different version of Linux.</div>
+      <p>For example, Ubuntu, Debian, Fedora, and Arch are all Linux distros. They all use Linux, but they come with different tools, settings, apps, and update systems.</p>
+      <p>The word “distro” is simply a short way to say “distribution”.</p>
+      <h3>Common distro examples</h3>
+      <div class="compare"><div class="compare-row"><strong>Ubuntu / Debian</strong><span>Popular, stable, and easy to find help for.</span></div><div class="compare-row"><strong>Fedora</strong><span>Uses newer software and tools.</span></div><div class="compare-row"><strong>Arch</strong><span>Gives users more control, but needs more learning.</span></div><div class="compare-row"><strong>Alpine</strong><span>Small and lightweight.</span></div></div>
+      <div class="remember"><strong>Remember:</strong> Linux is the operating system family. Ubuntu, Debian, Fedora, and Arch are different distros of Linux.</div>
+    </article>
+  </section>
+
+  <section id="desktop" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">03</span><h2>What are desktop environments?</h2></div>
+    <p class="topic-intro">A desktop environment is the visual part of Linux.</p>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong>Definition:</strong> A desktop environment gives Linux its windows, menus, icons, panels, and settings.</div>
+      <p>It is the part you see and click. It makes Linux feel like a normal desktop computer, with a home screen, file manager, app menu, and settings.</p>
+      <p>Without a desktop environment, Linux can still work with text commands. With one, you can use graphical apps more easily.</p>
+      <h3>Popular desktop environments</h3>
+      <div class="compare"><div class="compare-row"><strong>XFCE</strong><span>Light and fast. Good when you want to save device resources.</span></div><div class="compare-row"><strong>KDE Plasma</strong><span>Powerful and easy to customise.</span></div><div class="compare-row"><strong>GNOME</strong><span>Clean and simple modern design.</span></div><div class="compare-row"><strong>LXQt</strong><span>Very light and suitable for low-power devices.</span></div></div>
+      <h3>Do not mix these words</h3>
+      <div class="simple-points"><div class="simple-point"><b>Linux</b> = the base system.</div><div class="simple-point"><b>Distro</b> = a complete version of Linux.</div><div class="simple-point"><b>Desktop environment</b> = the visual screen and menus.</div></div>
+      <div class="remember"><strong>Remember:</strong> A distro is a version of Linux. A desktop environment is the visual interface you use.</div>
+    </article>
+  </section>
+</main>
+<footer class="wrap"><div class="glass"><strong>XoDos-Ark</strong><div class="foot-links"><a href="index.html">Home</a> · <a href="https://github.com/harshlalvani157-wq/xodos-ark.web" target="_blank" rel="noopener">Website source</a></div><p class="fine">Linux basics, explained simply.</p></div></footer>
+<script src="main.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var topicNav = document.querySelector('.topic-nav');
+  if (!topicNav) return;
+
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  var threshold = 14;
+
+  function updateTopicNav() {
+    var currentY = window.scrollY || 0;
+    var difference = currentY - lastY;
+
+    // Keep it visible at the top. Scrolling upward reveals it; scrolling
+    // downward gives the page more room and hides it with a soft slide.
+    if (currentY < 90) {
+      topicNav.classList.remove('is-floating', 'is-hidden');
+    } else if (difference < -threshold) {
+      topicNav.classList.add('is-floating');
+      topicNav.classList.remove('is-hidden');
+    } else if (difference > threshold) {
+      topicNav.classList.add('is-floating');
+      topicNav.classList.add('is-hidden');
+    }
+
+    lastY = currentY;
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateTopicNav);
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
