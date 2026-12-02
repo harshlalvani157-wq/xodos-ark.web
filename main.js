@@ -294,8 +294,8 @@
     // { login: 'github-username', label: 'Bug reporter' },
     // No GitHub account:
     // { name: 'Alex', avatar_url: 'assets/contributors/alex.png', label: 'Helpful suggestion' }
-    {  name: 'KING_GAMING734', avatar_url: 'assets/contributors/nor-usr/KING_GAMING734.jpg', url: '', label: 'Helped To Find Bug' }
-    { login: 'PremLalvani',label:'project contributors '}
+    { name: 'KING_GAMING734', avatar_url: 'assets/contributors/nor-usr/KING_GAMING734.jpg', url: '', label: 'Helped To Find Bug' },
+    { login: 'PremLalvani', label: 'project contributors ' }
   ];
 
   function addCard(user) {
