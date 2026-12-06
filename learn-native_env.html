@@ -4,340 +4,153 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
 <meta name="theme-color" content="#080512">
-<meta name="description" content="Learn how to use the XoDos-Ark native environment and install packages with its apt package manager.">
-<title>Learn Native Environment — XoDos-Ark</title>
+<meta name="description" content="A very simple guide to Linux, Linux distributions, and desktop environments for beginners.">
+<title>Learn Linux — XoDos-Ark</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* nav bar ark logo design*/
-.brand-logo-ark{
-  display: block;
-  width: 2.25px;
-  height: 2.25px;
-  flex: 0 0 auto;
-  object-fit: contain;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.42));
+.learn-hero { padding: clamp(2.6rem, 9vw, 5rem) 0 1.4rem; text-align: center; }
+.learn-hero h1 { max-width: 50rem; margin: .8rem auto 1rem; font-size: clamp(2.2rem, 7vw, 4rem); line-height: 1.05; letter-spacing: -.05em; }
+.learn-hero p { max-width: 42rem; margin: 0 auto; color: var(--ink-dim); font-size: 1rem; }
+.learn-hero .ark { background: linear-gradient(90deg, #c4b5fd, #8b5cf6 58%, #6d28d9); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.topic-nav { position: sticky; top: 5rem; z-index: 20; display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; margin: 1.4rem auto 2.4rem; padding: .7rem; transform: translateY(0) scale(1); opacity: 1; filter: blur(0); will-change: transform, opacity, filter, padding, max-width, border-radius, box-shadow; transition: transform .42s cubic-bezier(.22,1,.36,1), opacity .28s ease, filter .42s ease, padding .42s cubic-bezier(.22,1,.36,1), max-width .42s cubic-bezier(.22,1,.36,1), border-radius .42s ease, box-shadow .42s ease, background .42s ease; }
+.topic-nav.is-floating { top: 6.35rem; width: fit-content; max-width: calc(100% - 1rem); margin: 1.05rem auto 2.4rem; padding: .42rem .5rem; border-radius: 999px; background: linear-gradient(135deg, rgba(31,20,57,.86), rgba(12,8,27,.9)); box-shadow: 0 12px 30px rgba(2,1,8,.42), inset 0 1px 1px rgba(255,255,255,.22), 0 0 20px rgba(139,92,246,.11); }
+.topic-nav.is-floating a { padding: .43rem .66rem; font-size: .72rem; border-color: rgba(196,181,253,.16); background: rgba(255,255,255,.035); }
+.topic-nav.is-hidden { transform: translateY(-135%) scale(.97); opacity: 0; filter: blur(6px); pointer-events: none; }
+.topic-nav a { padding: .52rem .8rem; border: 1px solid rgba(196,181,253,.2); border-radius: 999px; color: var(--ink-dim); background: rgba(8,5,18,.6); font-size: .78rem; text-decoration: none; transition: .2s ease; }
+.topic-nav a:hover, .topic-nav a:focus-visible { color: #fff; border-color: rgba(196,181,253,.65); background: rgba(139,92,246,.2); outline: none; }
+.topic { padding-bottom: 2.4rem; scroll-margin-top: 7rem; }
+.topic-head { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .8rem; }
+.topic-number { color: var(--violet-soft); font: 23px var(--mono); letter-spacing: .12px;
 }
-
-@media (max-width: 36rem) {
-  .brand-logo-ark {
-    width: 2.85rem;
-    height: 2.85rem;
-  }
-}
-
-
-
-
-/* Page-specific styles; the site's existing purple glass design remains in style.css. */
-.learn-hero { padding: clamp(2.4rem, 8vw, 4.5rem) 0 1.5rem; text-align:center; }
-.learn-hero h1 { margin:.8rem auto; max-width: 52rem; font-size:clamp(2rem,7vw,3.5rem); line-height:1.08; letter-spacing:-.045em; }
-.learn-hero p { max-width:46rem; margin:1rem auto 0; color:var(--ink-dim); font-size:1.02rem; }
-.learn-hero .ark { background:linear-gradient(90deg,#c4b5fd,#8b5cf6); -webkit-background-clip:text; background-clip:text; color:transparent; }
-.learn-section { padding:1.6rem 0 2.4rem; }
-.learn-section .sec-head { margin-bottom:1.3rem; }
-.learn-grid { display:grid; grid-template-columns:1fr; gap:1rem; }
-.learn-card { padding:1.15rem; }
-.learn-card h3 { margin-bottom:.45rem; }
-.learn-card p,.learn-card li { color:var(--ink-dim); font-size:.9rem; }
-.learn-card ul { padding-left:1.15rem; margin-top:.5rem; }
-.learn-card code,.command-chip { color:#e4d9ff; font-family:var(--mono); }
-.command-chip { display:block; overflow-wrap:anywhere; margin:.65rem 0; padding:.72rem .85rem; border:1px solid rgba(196,181,253,.18); border-radius:.75rem; background:rgba(5,3,13,.62); font-size:.8rem; }
-.terminal { overflow:hidden; padding:0; }
-.terminal-head { display:flex; align-items:center; gap:.45rem; padding:.85rem 1rem; border-bottom:1px solid rgba(255,255,255,.1); background:rgba(0,0,0,.18); }
-.terminal-dot { width:.62rem; height:.62rem; border-radius:50%; }
-.terminal-dot.red{background:#ff6b6b}.terminal-dot.yellow{background:#f6c85f}.terminal-dot.green{background:#42d69b}
-.terminal-title { margin-left:.45rem; color:var(--ink-dim); font: .72rem var(--mono); }
-.terminal-status { margin-left:auto; color:#6ee7b7; font:.65rem var(--mono); }
-.terminal-screen { min-height:18rem; max-height:26rem; overflow:auto; padding:1rem; background:rgba(3,2,9,.68); font: .78rem/1.7 var(--mono); }
-.terminal-line { margin:0 0 .35rem; white-space:pre-wrap; overflow-wrap:anywhere; color:#d8d1e9; }
-.terminal-line .prompt { color:#a78bfa; }
-.terminal-line .good { color:#6ee7b7; }
-.terminal-line .muted { color:#8f86a7; }
-.terminal-line .warn { color:#f6c85f; }
-.terminal-form { display:flex; align-items:center; gap:.5rem; padding:.8rem 1rem; border-top:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.025); }
-.terminal-form label { color:#a78bfa; font: .78rem var(--mono); white-space:nowrap; }
-.terminal-form input { min-width:0; flex:1; border:0; outline:0; color:#fff; background:transparent; font: .82rem var(--mono); }
-.terminal-form input::placeholder { color:#746b88; }
-.terminal-form button,.mini-button { border:1px solid rgba(196,181,253,.25); border-radius:.65rem; padding:.55rem .8rem; color:#fff; background:rgba(139,92,246,.2); font:600 .75rem var(--mono); cursor:pointer; }
-.terminal-form button:focus-visible,.mini-button:focus-visible,.quick-command:focus-visible { outline:2px solid #c4b5fd; outline-offset:3px; }
-.terminal-hint { padding:.65rem 1rem; color:var(--ink-dim); font-size:.72rem; border-top:1px solid rgba(255,255,255,.07); }
-.quick-list { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.8rem; }
-.quick-command { border:1px solid rgba(196,181,253,.2); border-radius:999px; padding:.48rem .75rem; color:#ded5f6; background:rgba(139,92,246,.1); font: .7rem var(--mono); cursor:pointer; }
-.quick-command:hover { background:rgba(139,92,246,.22); }
-.steps { counter-reset:step; display:grid; gap:.8rem; }
-.step { position:relative; padding:1rem 1rem 1rem 3.2rem; }
-.step:before { counter-increment:step; content:counter(step); position:absolute; left:1rem; top:1rem; display:grid; place-items:center; width:1.55rem; height:1.55rem; border-radius:50%; color:white; background:linear-gradient(135deg,#a78bfa,#6d28d9); font:700 .75rem var(--mono); }
-.step h3 { margin-bottom:.25rem; font-size:1rem; }
-.step p { color:var(--ink-dim); font-size:.86rem; }
-.note { border-left:3px solid #a78bfa; padding:.8rem 1rem; color:var(--ink-dim); background:rgba(139,92,246,.08); border-radius:0 .7rem .7rem 0; font-size:.84rem; }
-@media(min-width:48rem){.learn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.learn-grid .wide{grid-column:1/-1}.terminal-screen{min-height:20rem}}
-@media(max-width:35rem){.terminal-form{gap:.35rem;padding:.7rem}.terminal-form button{padding:.5rem .65rem}.terminal-screen{font-size:.72rem}}
-
-.lesson-tabs{display:flex;flex-wrap:wrap;gap:.55rem;margin:0 0 .9rem}
-.lesson-tab{border:1px solid rgba(196,181,253,.2);border-radius:999px;padding:.58rem .9rem;color:#d8cff0;background:rgba(139,92,246,.08);font:600 .74rem var(--mono);cursor:pointer;transition:.2s}
-.lesson-tab.active,.lesson-tab:hover{color:#fff;border-color:rgba(167,139,250,.65);background:linear-gradient(135deg,rgba(139,92,246,.32),rgba(91,33,182,.2));box-shadow:0 0 18px rgba(139,92,246,.13)}
-.terminal-screen{min-height:17rem;max-height:25rem;overflow:auto;padding:1rem 1.1rem;background:rgba(2,2,8,.82);font:.76rem/1.75 var(--mono);scroll-behavior:smooth}
-.terminal-line{margin:0 0 .28rem;white-space:pre-wrap;overflow-wrap:anywhere;color:#d8d1e9}
-.terminal-line .prompt{color:#a78bfa}.terminal-line .cmd{color:#fff}.terminal-line .success{color:#6ee7b7}.terminal-line .dim{color:#8d849f}.terminal-line .yellow{color:#f6cf75}
-.typing-caret{display:inline-block;width:.48rem;height:.9rem;vertical-align:-.12rem;background:#a78bfa;animation:terminal-blink .8s steps(2,start) infinite}
-@keyframes terminal-blink{to{visibility:hidden}}
-.terminal-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.7rem .9rem;border-top:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.025)}
-.terminal-hint-inline{margin-left:auto;color:var(--ink-dim);font:.62rem var(--mono);letter-spacing:.06em}
-.lesson-explanation{margin-top:.9rem;padding:1.15rem 1.2rem}
-.lesson-label{margin-bottom:.45rem;color:#bba6f5;font:.65rem var(--mono);letter-spacing:.13em}
-.lesson-explanation h3{margin:0 0 .5rem;font-size:1.08rem}
-.lesson-explanation p{margin:0;color:var(--ink-dim);font-size:.9rem;line-height:1.7}
-.lesson-tip{margin-top:.85rem;padding:.75rem .85rem;border:1px solid rgba(167,139,250,.17);border-radius:.7rem;background:rgba(139,92,246,.08);color:#d8d0ea;font-size:.82rem;line-height:1.6}
-.lesson-tip strong{color:#c4b5fd}
-@media(max-width:35rem){.lesson-tabs{gap:.4rem}.lesson-tab{font-size:.66rem;padding:.52rem .68rem}.terminal-screen{font-size:.69rem;min-height:16rem;padding:.8rem}.terminal-hint-inline{width:100%;margin-left:0;font-size:.57rem}}
-@media(prefers-reduced-motion:reduce){.typing-caret{animation:none}}
-
+.topic h2 { font-size: clamp(1.6rem, 5vw, 2.35rem); line-height: 1.15; }
+.topic-intro { max-width: 42rem; margin-bottom: 1rem; color: var(--ink-dim); font-size: .96rem; }
+.topic-panel { padding: clamp(1.25rem, 3vw, 1.9rem); }
+.topic-panel p { max-width: 58rem; color: var(--ink-dim); font-size: .94rem; line-height: 1.7; }
+.topic-panel p + p { margin-top: .7rem; }
+.easy-definition { margin-bottom: 1.1rem; padding: 1rem 1.05rem; border-left: 3px solid #a78bfa; border-radius: 0 .75rem .75rem 0; background: rgba(139,92,246,.1); color: #f2edff; font-size: 1rem; line-height: 1.55; }
+.easy-definition strong { color: #fff; }
+.topic-panel h3 { margin: 1.35rem 0 .5rem; font-size: 1.06rem; }
+.topic-panel h3:first-child { margin-top: 0; }
+.simple-points { display: grid; gap: .65rem; margin-top: .85rem; }
+.simple-point { padding: .75rem .85rem; border: 1px solid rgba(255,255,255,.09); border-radius: .7rem; background: rgba(5,3,13,.36); color: var(--ink-dim); font-size: .87rem; line-height: 1.55; }
+.simple-point b { color: #f5efff; }
+.compare { display: grid; grid-template-columns: 1fr; gap: .65rem; margin-top: 1rem; }
+.compare-row { padding: .8rem; border-bottom: 1px solid rgba(255,255,255,.09); }
+.compare-row strong { display: block; margin-bottom: .25rem; color: #f2ecff; font-size: .9rem; }.compare-row span { color: var(--ink-dim); font-size: .86rem; line-height: 1.55; }
+.remember { margin-top: 1rem; padding: .8rem .9rem; border: 1px solid rgba(52,211,153,.22); border-radius: .7rem; background: rgba(16,185,129,.07); color: #c9f9e8; font-size: .86rem; line-height: 1.55; }
+.remember strong { color: #6ee7b7; }
+@media (min-width: 48rem) { .compare { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.25rem; } }
+@media (max-width: 40rem) { .topic-nav { top: 4.5rem; justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }.topic-nav::-webkit-scrollbar { display: none; } }
 </style>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><div class="orb orb-a"></div><div class="orb orb-b"></div><div class="grid"></div></div>
 <nav aria-label="Primary navigation">
   <div class="nav-inner glass">
-    <a class="brand" href="index.html" aria-label="XoDos-Ark home">
-      <img class="brand-logo-ark" src="assets/logo.png" alt="" width="52" height="52" decoding="async"><span>XoDos-Ark</span>
-    </a>
+    <a class="brand" href="index.html" aria-label="XoDos-Ark home"><img class="brand-logo" src="assets/logo.png" alt="" width="52" height="52" decoding="async"><span>XoDos-Ark</span></a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
-    <div class="nav-links" id="navMenu">
-      <a href="index.html">Home</a><a href="#basics">Basics</a><a href="#commands">Commands</a><a href="#terminal">Try terminal</a>
-      <a class="btn btn-primary" href="#terminal">Start learning</a>
-    </div>
+    <div class="nav-links" id="navMenu"><a href="index.html">Home</a><a href="#linux">Linux</a><a href="#distro">Distro</a><a href="#desktop">Desktop environments</a><a class="btn btn-primary" href="#linux">Start here</a></div>
   </div>
 </nav>
 <main id="top">
   <header class="learn-hero wrap">
-    <span class="badge glass"><span class="dot"></span> NATIVE ENVIRONMENT • INTERACTIVE GUIDE</span>
-    <h1>LEARN TO USE<br><span class="ark">NATIVE ENVIRONMENT.</span></h1>
-    <p>Learn how to use the XoDos-Ark native environment, understand the <code>apt</code> commands, and practise installing packages in a safe, interactive demo.</p>
+    <span class="badge glass"><span class="dot"></span> LINUX FOR BEGINNERS</span>
+    <h1>Linux made <span class="ark">very simple.</span></h1>
+    <p>Learn three important things: what Linux is, what a distro is, and what desktop environments do.</p>
   </header>
 
-  <section id="basics" class="wrap learn-section">
-    <div class="sec-head rv"><span class="kicker">THE BASICS</span><h2>What is the native environment?</h2><p>A Linux-like command-line workspace inside Ark, with its own package setup and custom package repository.</p></div>
-    <div class="learn-grid">
-      <article class="card glass learn-card rv"><h3>01 · The terminal</h3><p>Type commands to manage your environment. The prompt is where you enter an instruction and press Enter to run it.</p><span class="command-chip">$ apt --help</span></article>
-      <article class="card glass learn-card rv"><h3>02 · The package manager</h3><p><code>apt</code> is used to find, install, and remove packages made available to your environment.</p><span class="command-chip">$ apt install firefox</span></article>
-      <article class="card glass learn-card rv"><h3>03 · The custom repository</h3><p>Ark is configured to use its package source. Package availability depends on the repository and the environment version.</p><span class="command-chip">$ apt search firefox</span></article>
-      <article class="card glass learn-card rv"><h3>04 · No Android root required</h3><p>The native environment runs within Ark's app-managed environment. It is separate from Android's system package manager.</p><span class="command-chip">Android ≠ apt environment</span></article>
-    </div>
-  </section>
+  <div class="topic-nav glass wrap" aria-label="Learn Linux topics">
+    <a href="#linux">01 · Linux</a><a href="#distro">02 · Distro</a><a href="#desktop">03 · Desktop environments</a>
+  </div>
 
-  <section id="commands" class="wrap learn-section">
-    <div class="sec-head rv"><span class="kicker">COMMAND CHEATSHEET</span><h2>Commands you will use</h2><p>Use these as a starting point. Replace the example package name with a package that exists in Ark's repository.</p></div>
-    <div class="learn-grid">
-      <article class="card glass learn-card rv"><h3>Update package lists</h3><p>Refreshes the package information available to the environment.</p><span class="command-chip">apt update</span></article>
-      <article class="card glass learn-card rv"><h3>Search for a package</h3><p>Checks whether a package name is listed in the configured repository.</p><span class="command-chip">apt search firefox</span></article>
-      <article class="card glass learn-card rv"><h3>Install a package</h3><p>Installs the named package and any required dependencies.</p><span class="command-chip">apt install firefox</span></article>
-      <article class="card glass learn-card rv"><h3>Remove a package</h3><p>Removes an installed package. Read the confirmation prompt in your actual terminal before proceeding.</p><span class="command-chip">apt remove firefox</span></article>
-      <article class="card glass learn-card rv"><h3>Show package information</h3><p>Displays details for a package, if it is available.</p><span class="command-chip">apt show firefox</span></article>
-      <article class="card glass learn-card rv"><h3>See apt help</h3><p>Lists supported apt commands and usage information.</p><span class="command-chip">apt --help</span></article>
-    </div>
-  </section>
-
-  <section id="terminal" class="wrap learn-section">
-    <div class="sec-head rv"><span class="kicker">AUTOMATIC TERMINAL LOOP</span><h2>Watch 15 native commands in action</h2><p>As soon as this section enters view, the terminal starts typing commands, showing example output, and explaining each one. It keeps cycling through all 15 examples until the visitor pauses it.</p></div>
-<div class="lesson-tabs" id="lessonTabs" role="group" aria-label="Jump to a command example">
-      <button class="lesson-tab active" type="button" data-index="0">apt update</button>
-      <button class="lesson-tab" type="button" data-index="1">apt upgrade</button>
-      <button class="lesson-tab" type="button" data-index="2">apt search git</button>
-      <button class="lesson-tab" type="button" data-index="3">install git</button>
-      <button class="lesson-tab" type="button" data-index="4">install python</button>
-      <button class="lesson-tab" type="button" data-index="5">install cmatrix</button>
-      <button class="lesson-tab" type="button" data-index="6">install firefox</button>
-      <button class="lesson-tab" type="button" data-index="7">install curl</button>
-      <button class="lesson-tab" type="button" data-index="8">install wget</button>
-      <button class="lesson-tab" type="button" data-index="9">install nano</button>
-      <button class="lesson-tab" type="button" data-index="10">install vim</button>
-      <button class="lesson-tab" type="button" data-index="11">install htop</button>
-      <button class="lesson-tab" type="button" data-index="12">install tree</button>
-      <button class="lesson-tab" type="button" data-index="13">install unzip</button>
-      <button class="lesson-tab" type="button" data-index="14">python --version</button>
-    </div>
-    <div class="glass terminal rv">
-      <div class="terminal-head"><span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span><span class="terminal-title">Native Environment — root shell</span><span class="terminal-status">● LIVE DEMO</span></div>
-      <div class="terminal-screen" id="terminalOutput" role="log" aria-live="polite" aria-label="Animated terminal demonstration"></div>
-      <div class="terminal-controls">
-        <button class="mini-button" id="replayLesson" type="button">↻ Restart loop</button>
-        <button class="mini-button" id="pauseLesson" type="button">Ⅱ Pause</button>
-        <span class="terminal-hint-inline" id="loopStatus">AUTO LOOP · 15 COMMANDS · DEMO OUTPUT</span>
-      </div>
-    </div>
-    <article class="card glass lesson-explanation" aria-live="polite">
-      <div class="lesson-label">COMMAND EXPLANATION</div>
-      <h3 id="lessonTitle">apt update — Refresh package lists</h3>
-      <p id="lessonDescription">This asks apt to contact the repositories configured in your Ark environment and refresh its local package information. It does not install or upgrade packages by itself.</p>
-      <div class="lesson-tip"><strong>Remember:</strong> <span id="lessonTip">Run this before searching for or installing packages, so apt has the latest package information.</span></div>
+  <section id="linux" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">01</span><h2>What is Linux?</h2></div>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong></strong>Linux is a free operating system—just like Windows or macOS—that runs a computer or phone..</div>
+      <!--<p>An operating system is the main software on a computer or device. It helps you use files, run apps, connect to the internet, and use the device's hardware.</p>-->
+      <p>Linux is open source, so people can study it, improve it, and share it. It is used on computers, servers, phones, TVs, and many other devices.</p>
+      <!--<h3>Simple example</h3>
+      <div class="simple-points"><div class="simple-point"><b>Hardware</b> means the physical parts, like the phone or computer.</div><div class="simple-point"><b>Linux</b> helps control those parts.</div><div class="simple-point"><b>Apps</b> use Linux to do their work.</div></div>
+      <div class="remember"><strong>Remember:</strong> Linux is an operating system, like Windows or macOS.</div>-->
     </article>
-    <p class="note" style="margin-top:1rem"><strong>Learning demo:</strong> The terminal animation is a simulated, continuously repeating walkthrough. It does not connect to the device, run real shell commands, or install packages. The output is illustrative; your actual Ark terminal and repository determine which packages are available.</p>
   </section>
 
-  <section class="wrap learn-section">
-    <div class="sec-head rv"><span class="kicker">LEARN TO USE PACKGES</span><h2>HOW TO USE YOUR INSTALLED PACKAGES</h2></div>
-    <div class="steps">
-      <article class="card glass step rv"><h3>CHECK DOES IT REQUIRES GUI ?</h3><p>check that to create usage of preferred installed package require's GUI or CLI </p></article>
-      <article class="card glass step rv"><h3>IF IT DOESN'T REQUIEES GUI <b>THEN:</h3><p>Run Start-up command of INSTALLED PACKGE .</p></article>
-      <article class="card glass step rv"><h3>IF IT REQUIRES GUI THEN:</h3><p>Ensure that x11 is set as Defalut Display & then run start-up command of that installed packge then open x11 using drawer </p></article>
-  
-    </div>
-    <p class="note" style="margin-top:1rem"><strong>Note:</strong> This guide uses Firefox as an example. It does not guarantee Firefox is currently available in every Ark repository build. Check the real terminal's search result before installing. Avoid running commands copied from sources you do not trust.</p>
+  <section id="distro" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">02</span><h2>What is a Linux distro?</h2></div>
+    <p class="topic-intro">Distro is a short word for distribution.</p>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong></strong> A linux distro is shortform of linux distribution , each  distribution of linux is different version of linux </div>
+      <p>there are so many different types & varities of Linux version and each version of Linux is known as Linux distribution </p>
+      <p>For example, Ubuntu, Debian, Fedora, and Arch are all Linux distros. They all use Linux, but they come with different tools, settings, apps, and update systems.</p>
+      <p>The word “distro” is simply a short way to say “distribution”.</p>
+      <h3>some examples of distro</h3>
+      <div class="compare"><div class="compare-row"><strong>Ubuntu / Debian</strong><span>Popular, stable, and easy to find help for.</span></div><div class="compare-row"><strong>Fedora</strong><span>Uses newer software and tools.</span></div><div class="compare-row"><strong>Arch</strong><span>Gives users more control, but needs more learning.</span></div><div class="compare-row"><strong>Alpine</strong><span>Small and lightweight.</span></div></div><!--
+      <div class="remember"><strong>Remember:</strong> Linux is the operating system family. Ubuntu, Debian, Fedora, and Arch are different distros of Linux.</div>-->
+    </article>
+  </section>
+
+  <section id="desktop" class="topic wrap">
+    <div class="topic-head"><span class="topic-number">03</span><h2>What are desktop environments?</h2></div>
+    <p class="topic-intro">A desktop environment is the visual part of Linux.</p>
+    <article class="glass topic-panel">
+      <div class="easy-definition"><strong>Definition:</strong> A desktop environment is Graphical User Interface for linux.</div>
+      <h4><b>· Then Wnat's <u>Graphical User Interface</u> {GUI} </u></b></h4>
+      <p>In the old days the computer was only used by programmers and developers, not the average user.</p>
+      <h4><b>· But Why!</b>
+      </h4>
+      <p>Because the first computers were just a terminal. No Homescreen, no browsers and no graphical applications. To use the command line you had to have particular knowledge.
+        <br>
+        A real terminal was a combination of 3 things. The computer (machine), the keyboard and the monitor. Combining these 3 things create a terminal.</p>
+      <h4><b>· Then</b>
+      </h4>
+      <p><u>Vannevar Bush</u> first imagined the concept in 1945, and <u>Ivan Sutherland</u> built the first working graphical interface in 1963</p>
+      <h3>Popular desktop environments</h3>
+      <div class="compare"><div class="compare-row"><strong>XFCE</strong><span>Light and fast. Good when you want to save device resources.</span></div><div class="compare-row"><strong>KDE Plasma</strong><span>Powerful and easy to customise.</span></div><div class="compare-row"><strong>GNOME</strong><span>Clean and simple modern design.</span></div><div class="compare-row"><strong>LXQt</strong><span>Very light and suitable for low-power devices.</span></div></div>
+      <div class="remember"><strong>Remember:</strong><br>The environment given above aren't limited to that much environment, this are most famous and most preferred .
+      <br> 
+      <br>
+        There are also other environments like <br> "FOSS",<br>"Cinnamon", "Budgie",<br>"Enlightenment" ,<br>&& many more like can't be count</div>
+    </article>
   </section>
 </main>
-<footer class="wrap"><div class="glass"><strong>XoDos-Ark</strong><div class="foot-links"><a href="index.html">Home</a> · <a href="https://github.com/harshlalvani157-wq/xodos-ark.web" target="_blank" rel="noopener">Website source</a></div><p class="fine">Native Environment learning guide · Interactive terminal is a simulation.</p></div></footer>
-
-<script src="main.js"></script>
+<footer class="wrap"><div class="glass"><strong>XoDos-Ark</strong><div class="foot-links"><a href="index.html">Home</a> · <a href="https://github.com/harshlalvani157-wq/xodos-ark.web" target="_blank" rel="noopener">Website source</a></div><p class="fine">Linux basics, explained simply.</p></div></footer>
+<script src="main.js" defer></script>
 <script>
-(function(){
-  const section=document.getElementById('terminal');
-  const screen=document.getElementById('terminalOutput');
-  if(!screen)return;
-  const title=document.getElementById('lessonTitle');
-  const description=document.getElementById('lessonDescription');
-  const tip=document.getElementById('lessonTip');
-  const replay=document.getElementById('replayLesson');
-  const pause=document.getElementById('pauseLesson');
-  const status=document.getElementById('loopStatus');
-  const tabs=[...document.querySelectorAll('.lesson-tab')];
+(function () {
+  'use strict';
+  var topicNav = document.querySelector('.topic-nav');
+  if (!topicNav) return;
 
-  // Illustrative walkthroughs only. These do not query or modify the device.
-  const lessons=[
-    {cmd:'apt update',title:'apt update — Refresh package lists',desc:'Refreshes the local package index from the repositories configured in the native environment. It does not install packages by itself.',tip:'Run this before searching for or installing packages.',out:['Hit: Ark package repository','Reading package lists... Done','Package lists refreshed (example output).']},
-    {cmd:'apt upgrade',title:'apt upgrade — Upgrade installed packages',desc:'Checks for newer versions of installed packages and proposes upgrades based on the package lists. Review the real terminal summary before confirming.',tip:'An upgrade can change installed software. Read the package list and confirmation prompt carefully.',out:['Reading package lists... Done','Calculating upgrades... Done','0 upgraded, 0 newly installed (illustrative).']},
-    {cmd:'apt search git',title:'apt search git — Find a package',desc:'Searches package metadata for entries matching the word git. Use search to check package names before installing.',tip:'A search result confirms that a package is listed; it does not mean it is already installed.',out:['Sorting package lists... Done','git — fast, scalable distributed revision control system','Search complete (illustrative result).']},
-    {cmd:'apt install git',title:'apt install git — Install Git',desc:'Requests installation of Git and any required dependencies from the configured package sources.',tip:'After a real installation, try git --version to check that the command is available.',out:['Building dependency tree... Done','The following package will be installed: git','Unpacking git...','Setting up git... Done (example).']},
-    {cmd:'apt install python',title:'apt install python — Install Python',desc:'Requests the Python package selected by the repository. Package names and Python versions can differ between distributions.',tip:'Check the repository package details first; some systems use python3 as the package name.',out:['Reading package lists... Done','Checking dependencies... Done','Setting up python... Done (example).']},
-    {cmd:'apt install cmatrix',title:'apt install cmatrix — Install a terminal effect',desc:'Requests installation of cmatrix, a terminal program that displays a Matrix-style scrolling character effect.',tip:'Package availability depends on the Ark repository build.',out:['Selecting package cmatrix...','Fetching package files...','Setting up cmatrix... Done (example).']},
-    {cmd:'apt install firefox',title:'apt install firefox — Install a browser',desc:'Requests installation of the Firefox browser and its dependencies, if the package is available for this environment.',tip:'Desktop or graphical apps may need additional environment support. Check Ark documentation for app-launch behaviour.',out:['Checking package availability...','Resolving dependencies... Done','Setting up firefox... Done (example).']},
-    {cmd:'apt install curl',title:'apt install curl — Install curl',desc:'Installs curl, a command-line tool for transferring data to or from network addresses.',tip:'Use curl only with trusted URLs. Avoid piping unfamiliar downloads straight into a shell.',out:['Selecting curl...','Unpacking curl...','Setting up curl... Done (example).']},
-    {cmd:'apt install wget',title:'apt install wget — Install wget',desc:'Requests installation of wget, a command-line utility commonly used to retrieve files from web servers.',tip:'Check the source and destination before downloading files.',out:['Selecting wget...','Fetching package files...','Setting up wget... Done (example).']},
-    {cmd:'apt install nano',title:'apt install nano — Install a simple text editor',desc:'Requests installation of Nano, a beginner-friendly terminal text editor.',tip:'After installation, nano filename opens a file in the editor, if that command is provided by the package.',out:['Selecting nano...','Unpacking nano...','Setting up nano... Done (example).']},
-    {cmd:'apt install vim',title:'apt install vim — Install Vim',desc:'Requests installation of Vim, a powerful terminal-based text editor.',tip:'Vim has its own keyboard controls. Learn the basic save and quit commands before editing important files.',out:['Selecting vim...','Resolving dependencies... Done','Setting up vim... Done (example).']},
-    {cmd:'apt install htop',title:'apt install htop — Install a process viewer',desc:'Requests installation of htop, an interactive process and resource monitor for terminal environments.',tip:'The information htop can display depends on what process and system metrics Ark exposes.',out:['Selecting htop...','Unpacking htop...','Setting up htop... Done (example).']},
-    {cmd:'apt install tree',title:'apt install tree — Show folders as a tree',desc:'Requests installation of tree, a utility that displays directories and files in a tree-like layout.',tip:'Try tree in a project folder to understand its directory structure.',out:['Selecting tree...','Fetching package files...','Setting up tree... Done (example).']},
-    {cmd:'apt install unzip',title:'apt install unzip — Extract ZIP files',desc:'Requests installation of unzip, a command-line utility for extracting ZIP archives.',tip:'Inspect archive contents and use a destination folder when extracting files you do not recognise.',out:['Selecting unzip...','Unpacking unzip...','Setting up unzip... Done (example).']},
-    {cmd:'python --version',title:'python --version — Check Python',desc:'Asks the Python interpreter to print its version number. This is a verification command, not an installation command.',tip:'If the command is not found, check which Python package name your repository provides and whether its executable is named python or python3.',out:['Python 3.x.x (illustrative version output).','Version check complete.']}
-  ];
+  var lastY = window.scrollY || 0;
+  var ticking = false;
+  var threshold = 14;
 
-  let index=0, paused=false, token=0, started=false, inView=false, pauseWaiters=[];
-  const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-  async function delay(ms,myToken){
-    const until=Date.now()+ms;
-    while(Date.now()<until && myToken===token){
-      while(paused && myToken===token) await new Promise(resolve=>pauseWaiters.push(resolve));
-      await sleep(Math.min(60,Math.max(0,until-Date.now())));
+  function updateTopicNav() {
+    var currentY = window.scrollY || 0;
+    var difference = currentY - lastY;
+
+    // Keep it visible at the top. Scrolling upward reveals it; scrolling
+    // downward gives the page more room and hides it with a soft slide.
+    if (currentY < 90) {
+      topicNav.classList.remove('is-floating', 'is-hidden');
+    } else if (difference < -threshold) {
+      topicNav.classList.add('is-floating');
+      topicNav.classList.remove('is-hidden');
+    } else if (difference > threshold) {
+      topicNav.classList.add('is-floating');
+      topicNav.classList.add('is-hidden');
     }
+
+    lastY = currentY;
+    ticking = false;
   }
-  function addLine(text,kind='normal'){
-    const p=document.createElement('p');p.className='terminal-line';
-    const span=document.createElement('span');
-    span.className=kind==='success'?'success':kind==='dim'?'dim':kind==='yellow'?'yellow':'';
-    span.textContent=text;p.appendChild(span);screen.appendChild(p);
-    screen.scrollTop=screen.scrollHeight;
-  }
-  async function typeCommand(command,myToken){
-    const p=document.createElement('p');p.className='terminal-line';
-    const prompt=document.createElement('span');prompt.className='prompt';prompt.textContent='root@localhost:~$ ';
-    const typed=document.createElement('span');typed.className='cmd';
-    const caret=document.createElement('span');caret.className='typing-caret';
-    p.append(prompt,typed,caret);screen.appendChild(p);
-    for(const char of command){
-      if(myToken!==token)return;
-      await delay(43,myToken);
-      typed.textContent+=char;screen.scrollTop=screen.scrollHeight;
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(updateTopicNav);
+      ticking = true;
     }
-    caret.remove();await delay(220,myToken);
-  }
-  function selectTab(i){
-    tabs.forEach((t,n)=>t.classList.toggle('active',n===i));
-  }
-  async function showLesson(i,myToken){
-    const lesson=lessons[i];
-    selectTab(i);
-    title.textContent=lesson.title;
-    description.textContent=lesson.desc;
-    tip.textContent=lesson.tip;
-    await typeCommand(lesson.cmd,myToken);
-    for(const out of lesson.out){
-      if(myToken!==token)return;
-      await delay(330,myToken);
-      addLine(out, /Done|complete|Python/.test(out)?'success':'normal');
-    }
-    await delay(1050,myToken);
-  }
-  async function loop(myToken){
-    while(myToken===token){
-      if(!inView){await sleep(250);continue;}
-      const current=index;
-      await showLesson(current,myToken);
-      if(myToken!==token)return;
-      index=(index+1)%lessons.length;
-      if(index===0){
-        await delay(500,myToken);
-        addLine('--- demo cycle complete · starting again ---','dim');
-        await delay(450,myToken);
-        // Keep the terminal tidy while the loop continues forever.
-        const lines=screen.querySelectorAll('.terminal-line');
-        if(lines.length>36){
-          screen.innerHTML='';
-          addLine('XoDos-Ark Native Environment · automatic learning loop','success');
-          addLine('15 command examples · cycle repeats continuously','dim');
-        }
-      }
-    }
-  }
-  function start(){
-    if(started)return;
-    started=true;
-    const myToken=++token;
-    screen.innerHTML='';
-    addLine('XoDos-Ark Native Environment [automatic tutorial]','success');
-    addLine('root@localhost · 15 examples · repeating loop','dim');
-    loop(myToken);
-  }
-  tabs.forEach((tab)=>{
-    tab.addEventListener('click',()=>{
-      const i=Number(tab.dataset.index);
-      if(!Number.isInteger(i)||i<0||i>=lessons.length)return;
-      index=i;
-      if(!started)start();
-      // Selecting an example restarts the sequence from that command.
-      token++;const myToken=token;
-      screen.innerHTML='';
-      addLine('XoDos-Ark Native Environment [selected example]','success');
-      addLine('root@localhost:~$ ready','dim');
-      loop(myToken);
-    });
-  });
-  replay.addEventListener('click',()=>{
-    index=0;paused=false;pause.textContent='Ⅱ Pause';
-    pauseWaiters.splice(0).forEach(resolve=>resolve());
-    if(!started){start();return;}
-    token++;const myToken=token;
-    screen.innerHTML='';
-    addLine('Restarting 15-command learning loop...','success');
-    loop(myToken);
-  });
-  pause.addEventListener('click',()=>{
-    paused=!paused;
-    pause.textContent=paused?'▶ Resume':'Ⅱ Pause';
-    if(!paused)pauseWaiters.splice(0).forEach(resolve=>resolve());
-  });
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      inView=entries.some(entry=>entry.isIntersecting);
-      if(inView)start();
-    },{threshold:.18});
-    observer.observe(section);
-  }else{inView=true;start();}
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden && !paused){paused=true;pause.textContent='▶ Resume';}
-    else if(!document.hidden && paused){paused=false;pause.textContent='Ⅱ Pause';pauseWaiters.splice(0).forEach(resolve=>resolve());}
-  });
+  }, { passive: true });
 })();
 </script>
 </body>
