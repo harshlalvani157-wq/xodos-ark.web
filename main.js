@@ -449,7 +449,7 @@
       label.textContent = 'Try Again';
       status.textContent = 'Download could not be started. You can also use the GitHub Releases page.';
       var fallback = document.createElement('a');
-      fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases';
+      fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases/tag/0.6.5';
       fallback.target = '_blank';
       fallback.rel = 'noopener';
       fallback.textContent = ' Open releases';
