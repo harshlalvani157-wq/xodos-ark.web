@@ -10,10 +10,9 @@
  
 -------------------------------------------
 
-# IMPORTANT CHANGES 🌟🌟
-1)  learn Linux page 
 
-2) add phantom expnation by Gavin:
+# IMPORTANT CHANGES 🌟🌟
+1) add phantom expnation by Gavin: (soon)
 
 ```
 In short the Android OS only allows a limited number of child processes to run at any one time, 30+ processes.
