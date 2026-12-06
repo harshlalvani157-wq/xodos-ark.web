@@ -432,7 +432,7 @@
   async function beginDownload() {
     try {
       var response = await fetch(
-        'https://github.com/xodiosx/XoDos-Ark/releases/download/0.6.5/xodosark-0.6.5-arm64-v8a.apk,
+        'https://github.com/xodiosx/XoDos-Ark/releases/download/0.6.5/xodosark-0.6.5-arm64-v8a.apk',
         { headers: { 'Accept': 'application/vnd.github+json' } }
       );
       if (!response.ok) throw new Error('GitHub release lookup failed (' + response.status + ').');
