@@ -356,7 +356,7 @@
 })();
 
 
-/* Slide-to-download: resolves the latest APK from the public GitHub release. */
+/* Slide-to-download: downloads the pinned APK release, independent of development releases. */
 (function () {
   'use strict';
   var slider = document.getElementById('downloadSlider');
@@ -414,7 +414,7 @@
       completed = true;
       slider.dataset.state = 'loading';
       label.textContent = 'Preparing download…';
-      status.textContent = 'Finding the latest APK release…';
+      status.textContent = 'Starting APK download…';
       beginDownload();
     }
   }
@@ -431,22 +431,10 @@
 
   async function beginDownload() {
     try {
-      var response = await fetch(
-        'https://github.com/xodiosx/XoDos-Ark/releases/download/0.6.5/xodosark-0.6.5-arm64-v8a.apk',
-        { headers: { 'Accept': 'application/vnd.github+json' } }
-      );
-      if (!response.ok) throw new Error('GitHub release lookup failed (' + response.status + ').');
-      var release = await response.json();
-      var apk = (release.assets || []).find(function (asset) {
-        return /\.apk$/i.test(asset.name || '');
-      });
-      if (!apk || !apk.browser_download_url) {
-        throw new Error('No APK asset was found in the latest release.');
-      }
-
       var link = document.createElement('a');
-      link.href = apk.browser_download_url;
-      link.setAttribute('download', apk.name);
+      link.href = 'https://github.com/xodiosx/XoDos-Ark/releases/download/0.6.5/xodosark-0.6.5-arm64-v8a.apk';
+      link.setAttribute('download', 'xodosark-0.6.5-arm64-v8a.apk');
+      link.target = '_blank';
       link.rel = 'noopener';
       document.body.appendChild(link);
       link.click();
@@ -459,8 +447,7 @@
       completed = false;
       slider.dataset.state = 'error';
       label.textContent = 'Try Again';
-      status.textContent = (error && error.message ? error.message : 'Download could not start.') +
-        ' You can also use the GitHub Releases page.';
+      status.textContent = 'Download could not be started. You can also use the GitHub Releases page.';
       var fallback = document.createElement('a');
       fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases';
       fallback.target = '_blank';
@@ -495,7 +482,7 @@
         completed = true;
         slider.dataset.state = 'loading';
         label.textContent = 'Preparing download…';
-        status.textContent = 'Finding the latest APK release…';
+        status.textContent = 'Starting APK download…';
         beginDownload();
       }
     } else if (event.key === 'Home' || event.key === 'ArrowLeft') {
