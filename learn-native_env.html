@@ -8,25 +8,7 @@
 <title>Learn Native Environment — XoDos-Ark</title>
 <link rel="stylesheet" href="style.css">
 <style>
-/* nav bar ark logo design*/
-.brand-logo-ark{
-  display: block;
-  width: 2.25px;
-  height: 2.25px;
-  flex: 0 0 auto;
-  object-fit: contain;
-  background: transparent;
-  border: 0;
-  border-radius: 50%;
-  filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.42));
-}
-
-@media (max-width: 36rem) {
-  .brand-logo-ark {
-    width: 2.85rem;
-    height: 2.85rem;
-  }
-}
+/* nav logo: uses .brand-logo-winter from style.css */
 
 
 
@@ -102,7 +84,8 @@
 <nav aria-label="Primary navigation">
   <div class="nav-inner glass">
     <a class="brand" href="index.html" aria-label="XoDos-Ark home">
-      <img class="brand-logo-ark" src="assets/xodos-winter.png" alt="" width="52" height="52" decoding="async"><span>XoDos-Ark</span>
+      <!-- LOGO SWITCH: class="brand-logo" = NORMAL logo (small). class="brand-logo-winter" = WINTER logo (icon only, big). After winter: change src back to the normal logo path and class back to "brand-logo". -->
+      <img class="brand-logo-winter" src="assets/xodos-winter.png" alt="" width="52" height="52" decoding="async"><span>XoDos-Ark</span>
     </a>
     <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
     <div class="nav-links" id="navMenu">
