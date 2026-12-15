@@ -133,7 +133,7 @@
     { login: 'CosmyBeyondStars', label:'project contributor' },
     { login: 'Beauty114514', label:'project contributor'},
     { login: 'KianoRoku18Ino' , label:'project contributor'} ,
-     
+
   ];
 
   function mergeContributors(users) {
@@ -356,7 +356,7 @@
 })();
 
 
-/* Slide-to-download: downloads the pinned APK release, independent of development releases. */
+/* Slide-to-download: fetches the latest GitHub release and downloads its APK. */
 (function () {
   'use strict';
   var slider = document.getElementById('downloadSlider');
@@ -431,14 +431,14 @@
 
   async function beginDownload() {
     try {
-      var link = document.createElement('a');
-      link.href = 'https://github.com/xodiosx/XoDos-Ark/releases/download/latest';
-      link.setAttribute('download', 'xodosark-0.6.5-arm64-v8a.apk');
-      link.target = '_blank';
-      link.rel = 'noopener';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+      var res = await fetch('https://api.github.com/repos/xodiosx/XoDos-Ark/releases/latest');
+      if (!res.ok) throw new Error('GitHub API ' + res.status);
+      var release = await res.json();
+      var apks = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
+      var apk = apks.find(function (a) { return /arm64-v8a/i.test(a.name); }) || apks[0];
+      if (!apk) throw new Error('No APK found in latest release');
+
+      window.location.href = apk.browser_download_url;
 
       slider.dataset.state = 'done';
       label.textContent = 'Download Started';
