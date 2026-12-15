@@ -432,7 +432,7 @@
   async function beginDownload() {
     try {
       var link = document.createElement('a');
-      link.href = 'https://github.com/xodiosx/XoDos-Ark/releases/download/0.6.5/xodosark-0.6.5-arm64-v8a.apk';
+      link.href = 'https://github.com/xodiosx/XoDos-Ark/releases/download/latest';
       link.setAttribute('download', 'xodosark-0.6.5-arm64-v8a.apk');
       link.target = '_blank';
       link.rel = 'noopener';
@@ -449,7 +449,7 @@
       label.textContent = 'Try Again';
       status.textContent = 'Download could not be started. You can also use the GitHub Releases page.';
       var fallback = document.createElement('a');
-      fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases/tag/0.6.5';
+      fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases/latest/';
       fallback.target = '_blank';
       fallback.rel = 'noopener';
       fallback.textContent = ' Open releases';
