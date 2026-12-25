@@ -133,7 +133,8 @@
     { login: 'CosmyBeyondStars', label:'project contributor' },
     { login: 'Beauty114514', label:'project contributor'},
     { login: 'KianoRoku18Ino' , label:'project contributor'} ,
-
+    { login: 'amonilarpolapin08' , label:'project contributor'} ,
+    { login: 'BullyMaguire-lol' , label: 'project contributor' } ,
   ];
 
   function mergeContributors(users) {
