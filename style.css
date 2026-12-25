@@ -2118,7 +2118,7 @@ a:not(.brand):not(.community-card):not(.contributors-person):not(.nav-links a):f
   gap: .4rem;
   width: 100%;
   max-width: 30rem;
-  margin: 1.35rem auto .9rem;
+  margin: .55rem auto .9rem;
   padding: .45rem;
   border: 1px solid var(--glass-stroke);
   border-top-color: var(--glass-stroke-top);
@@ -2132,10 +2132,10 @@ a:not(.brand):not(.community-card):not(.contributors-person):not(.nav-links a):f
 }
 
 .apk-choice__legend {
-  float: none;
+  display: block;
   width: 100%;
-  grid-column: 1 / -1;
-  margin: 0 0 .15rem;
+  max-width: 30rem;
+  margin: 1.35rem auto 0;
   padding: 0 .35rem;
   color: var(--ink-dim);
   font-size: .7rem;
@@ -2144,6 +2144,19 @@ a:not(.brand):not(.community-card):not(.contributors-person):not(.nav-links a):f
   line-height: 1.3;
   text-align: center;
   text-transform: uppercase;
+}
+
+.apk-choice__sr-legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .apk-choice__option {
