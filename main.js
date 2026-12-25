@@ -357,26 +357,39 @@
 })();
 
 
-/* Slide-to-download: fetches the latest GitHub release and downloads its APK. */
+/* Slide-to-download: fetches the latest GitHub release and downloads the chosen APK. */
 (function () {
   'use strict';
   var slider = document.getElementById('downloadSlider');
   var thumb = document.getElementById('downloadSliderThumb');
   var label = document.getElementById('downloadSliderLabel');
   var status = document.getElementById('downloadSliderStatus');
-  if (!slider || !thumb || !label || !status) return;
+  var choices = document.querySelectorAll('input[name="apkBuild"]');
+  if (!slider || !thumb || !label || !status || !choices.length) return;
 
   var dragging = false;
   var completed = false;
   var startX = 0;
   var currentX = 0;
   var maxX = 0;
+  var resetAfterError = false;
+
+  function selectedBuild() {
+    var selected = document.querySelector('input[name="apkBuild"]:checked');
+    return selected ? selected.value : 'full';
+  }
+
+  function buildTitle() {
+    return selectedBuild() === 'lite' ? 'Lite APK' : 'Full APK';
+  }
+
+  function setChoicesDisabled(disabled) {
+    choices.forEach(function (choice) { choice.disabled = disabled; });
+  }
 
   function measure() {
     maxX = Math.max(0, slider.clientWidth - thumb.offsetWidth - 10);
   }
-  measure();
-  window.addEventListener('resize', measure, { passive: true });
 
   function setProgress(value) {
     currentX = Math.max(0, Math.min(maxX, value));
@@ -392,7 +405,8 @@
     slider.dataset.dragging = 'false';
     setProgress(0);
     slider.dataset.state = 'ready';
-    label.textContent = 'Slide to Download';
+    label.textContent = 'Slide to Download ' + buildTitle();
+    thumb.setAttribute('aria-label', 'Slide to download the latest ' + buildTitle());
   }
 
   function start(event) {
@@ -415,7 +429,8 @@
       completed = true;
       slider.dataset.state = 'loading';
       label.textContent = 'Preparing download…';
-      status.textContent = 'Starting APK download…';
+      status.textContent = 'Checking the latest ' + buildTitle() + ' release…';
+      setChoicesDisabled(true);
       beginDownload();
     }
   }
@@ -431,24 +446,40 @@
   }
 
   async function beginDownload() {
+    resetAfterError = false;
+    var build = selectedBuild();
+    var title = build === 'lite' ? 'Lite APK' : 'Full APK';
     try {
       var res = await fetch('https://api.github.com/repos/xodiosx/XoDos-Ark/releases/latest');
       if (!res.ok) throw new Error('GitHub API ' + res.status);
       var release = await res.json();
       var apks = (release.assets || []).filter(function (a) { return /\.apk$/i.test(a.name); });
-      var apk = apks.find(function (a) { return /arm64-v8a/i.test(a.name); }) || apks[0];
-      if (!apk) throw new Error('No APK found in latest release');
+      var arm64Apks = apks.filter(function (a) { return /arm64-v8a/i.test(a.name); });
+      var candidates = arm64Apks.length ? arm64Apks : apks;
+      var isFull = function (a) { return /(^|[-_.\s])full([-_.\s]|$)/i.test(a.name); };
+      var isLite = function (a) { return /(^|[-_.\s])lite([-_.\s]|$)/i.test(a.name); };
+      var fullApk = candidates.find(isFull);
+      var liteApks = candidates.filter(isLite);
+      var nonFullApks = candidates.filter(function (a) { return !isFull(a); });
+      var apk = build === 'full'
+        ? fullApk
+        : (liteApks[0] || (nonFullApks.length === 1 ? nonFullApks[0] : null));
+      if (!apk) throw new Error('No matching ' + title + ' found in latest release');
+      if (!apk.browser_download_url) throw new Error('The selected APK has no download URL');
 
+      status.textContent = 'Starting the ' + title + ' download…';
       window.location.href = apk.browser_download_url;
 
       slider.dataset.state = 'done';
       label.textContent = 'Download Started';
-      status.textContent = 'Your APK download should begin shortly.';
+      status.textContent = 'Your ' + title + ' download should begin shortly.';
+      setChoicesDisabled(false);
     } catch (error) {
       completed = false;
+      setChoicesDisabled(false);
       slider.dataset.state = 'error';
       label.textContent = 'Try Again';
-      status.textContent = 'Download could not be started. You can also use the GitHub Releases page.';
+      status.textContent = 'Could not find or start the ' + title + ' download. You can also use GitHub Releases.';
       var fallback = document.createElement('a');
       fallback.href = 'https://github.com/xodiosx/XoDos-Ark/releases/latest/';
       fallback.target = '_blank';
@@ -459,7 +490,20 @@
     }
   }
 
-  var resetAfterError = false;
+  choices.forEach(function (choice) {
+    choice.addEventListener('change', function () {
+      if (!this.checked) return;
+      completed = false;
+      resetAfterError = false;
+      setChoicesDisabled(false);
+      status.textContent = '';
+      reset();
+    });
+  });
+
+  measure();
+  reset();
+  window.addEventListener('resize', measure, { passive: true });
   thumb.addEventListener('pointerdown', start);
   thumb.addEventListener('pointermove', move);
   thumb.addEventListener('pointerup', end);
@@ -483,7 +527,8 @@
         completed = true;
         slider.dataset.state = 'loading';
         label.textContent = 'Preparing download…';
-        status.textContent = 'Starting APK download…';
+        status.textContent = 'Checking the latest ' + buildTitle() + ' release…';
+        setChoicesDisabled(true);
         beginDownload();
       }
     } else if (event.key === 'Home' || event.key === 'ArrowLeft') {
